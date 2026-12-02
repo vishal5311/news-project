@@ -1,0 +1,2 @@
+import Link from "next/link";
+export default function NotFound(){return <div className="wrap not-found"><h1>Story not found</h1><p className="disclaimer">This article may have moved or is not available in the current sample dataset.</p><Link className="text-link" href="/latest">Return to latest news →</Link></div>}

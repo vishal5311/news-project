@@ -1,0 +1,7 @@
+import Link from "next/link";
+import { Search, Radio, Menu } from "lucide-react";
+
+const nav = [["Latest", "/latest"], ["Bitcoin", "/category/bitcoin"], ["Ethereum", "/category/ethereum"], ["Markets", "/category/markets"], ["DeFi", "/category/defi"], ["Regulation", "/category/regulation"], ["Web3", "/category/web3"]];
+export function SiteHeader() {
+  return <header className="site-header"><div className="topline"><div className="wrap top-inner"><span>THE DIGITAL ASSET NEWSROOM</span><span className="market-note"><Radio size={12}/> INDEPENDENT NEWS AGGREGATION</span></div></div><div className="wrap brand-row"><Link href="/" className="brand"><span className="brand-mark">C</span><span>CRYPTO<span className="brand-light">PULSE</span><small>NEWS · MARKETS · INTELLIGENCE</small></span></Link><div className="header-actions"><Link href="/search" className="search-link"><Search size={17}/> <span>Search news</span></Link><button className="menu-button" aria-label="Open navigation"><Menu size={21}/></button></div></div><div className="nav-border"><nav className="wrap nav">{nav.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}<span className="nav-spacer"/><span className="edition">GLOBAL EDITION <span>▾</span></span></nav></div></header>;
+}
